@@ -1,0 +1,19 @@
+{{ $page := .page }}
+{{ $lang := $page.Language.Lang }}
+<ul class="gallery">
+  {{ range .items }}
+    {{ $res := $page.Resources.GetMatch .src }}
+    {{ if $res }}
+      {{ $caption := or (index . $lang) .alt (index . "fr") "" }}
+      {{ $thumb := $res.Fill "480x360 q75" }}
+      {{ $full := $res.Fit "1600x1200 q82" }}
+      <li>
+        <a href="{{ $full.RelPermalink }}" data-lightbox data-caption="{{ $caption }}">
+          <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $caption }}" loading="lazy">
+        </a>
+      </li>
+    {{ else }}
+      {{ warnf "gallery image %q not found in %s" .src $page.File.Path }}
+    {{ end }}
+  {{ end }}
+</ul>

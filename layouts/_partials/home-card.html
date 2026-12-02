@@ -1,0 +1,17 @@
+{{ $cover := .Resources.GetMatch .Params.cover }}
+<article class="card">
+  <a href="{{ .RelPermalink }}" class="card-img">
+    {{ with $cover }}{{ $t := .Fill "640x420 q78" }}<img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ $.Title }}" loading="lazy">{{ end }}
+  </a>
+  <div class="card-body">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="facts-inline">
+      {{ .Params.capacity }} {{ i18n "persons" }} · {{ .Params.bedrooms }} {{ lower (i18n "bedrooms") }}
+    </p>
+    {{ with .Summary }}<p>{{ . | plainify | truncate 150 }}</p>{{ end }}
+    <p class="card-actions">
+      <a class="btn btn-ghost" href="{{ .RelPermalink }}">{{ i18n "discover" }}</a>
+      <a class="btn" href="{{ .Params.booking_url }}" target="_blank" rel="noopener">{{ i18n "book_short" }}</a>
+    </p>
+  </div>
+</article>

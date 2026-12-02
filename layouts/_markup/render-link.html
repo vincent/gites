@@ -1,0 +1,10 @@
+{{- /* Resolve root-relative links ("/region/") to content pages so they respect baseURL sub-paths and the current language. */ -}}
+{{- $dest := .Destination -}}
+{{- if and (strings.HasPrefix $dest "/") (not (strings.HasPrefix $dest "//")) -}}
+  {{- $ref := strings.TrimSuffix "/" (replaceRE `^/(en|de)/` "/" $dest) -}}
+  {{- $slug := strings.TrimPrefix "/" $ref -}}
+  {{- $map := dict "sologne" "/region" "village" "/village" "dorf" "/village" "contact" "/contact" "kontakt" "/contact" "faq" "/faq" -}}
+  {{- with index $map $slug }}{{ $ref = . }}{{ end -}}
+  {{- with .PageInner.GetPage $ref }}{{ $dest = .RelPermalink }}{{ else }}{{ $dest = $dest | relLangURL }}{{ end -}}
+{{- end -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if strings.HasPrefix .Destination "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>

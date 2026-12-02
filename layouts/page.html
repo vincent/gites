@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="wrap">
+  <article class="prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ with .Params.gallery }}
+      <h2>{{ i18n "gallery" }}</h2>
+      {{ partial "gallery.html" (dict "page" $.Page "items" .) }}
+    {{ end }}
+  </article>
+</div>
+{{ end }}

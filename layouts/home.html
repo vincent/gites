@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ $hero := "" }}
+{{ with site.GetPage "/region" }}{{ $hero = .Resources.GetMatch "sologne-2.jpg" }}{{ end }}
+<section class="hero"{{ with $hero }}{{ $h := .Fill "1600x600 q70" }} style="background-image:url('{{ $h.RelPermalink }}')"{{ end }}>
+  <div class="hero-inner wrap">
+    <h1>{{ .Title }}</h1>
+    <p>{{ site.Language.Params.tagline }}</p>
+    <a class="btn btn-lg" href="{{ (site.GetPage "/homes").RelPermalink }}">{{ i18n "our_homes" }}</a>
+  </div>
+</section>
+<div class="wrap">
+  <section class="prose intro">{{ .Content }}</section>
+  <section>
+    <h2>{{ i18n "our_homes" }}</h2>
+    <div class="cards">
+      {{ range (site.GetPage "/homes").Pages.ByWeight }}{{ partial "home-card.html" . }}{{ end }}
+    </div>
+  </section>
+  <section class="teasers">
+    {{ range (slice "/village" "/region") }}
+      {{ with site.GetPage . }}
+        {{ $img := .Resources.GetMatch (index .Params.gallery 0).src }}
+        <a class="teaser" href="{{ .RelPermalink }}">
+          {{ with $img }}{{ $t := .Fill "640x360 q75" }}<img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy">{{ end }}
+          <span>{{ .Title }}</span>
+        </a>
+      {{ end }}
+    {{ end }}
+  </section>
+</div>
+{{ end }}

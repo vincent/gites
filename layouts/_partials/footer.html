@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>{{ site.Title }}</strong> — {{ i18n "footer_note" }}</p>
+    <p>
+      {{ site.Params.street }}, {{ site.Params.postcode }} {{ site.Params.city }} ·
+      <a href="tel:{{ site.Params.phoneIntl }}">{{ site.Params.phone }}</a> ·
+      <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+    </p>
+    <p class="small">© {{ now.Year }} {{ site.Params.owners }}</p>
+  </div>
+</footer>

@@ -1,0 +1,29 @@
+{{ define "main" }}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a> ›</nav>
+  <article>
+    <h1>{{ .Title }}</h1>
+    <div class="home-layout">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      <aside class="facts">
+        {{ with .Resources.GetMatch .Params.cover }}{{ $t := .Fill "640x420 q78" }}<img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ $.Title }}">{{ end }}
+        <dl>
+          <dt>{{ i18n "capacity" }}</dt><dd>{{ .Params.capacity }} {{ i18n "persons" }}</dd>
+          <dt>{{ i18n "bedrooms" }}</dt><dd>{{ .Params.bedrooms }}</dd>
+          <dt>{{ i18n "address" }}</dt><dd>{{ .Params.address }}</dd>
+          <dt>{{ i18n "gdf_ref" }}</dt><dd>{{ .Params.gdf_number }}</dd>
+        </dl>
+        <a class="btn btn-lg btn-block" href="{{ .Params.booking_url }}" target="_blank" rel="noopener">{{ i18n "book" }}</a>
+        <p class="small">{{ i18n "book_note" }}</p>
+      </aside>
+    </div>
+    {{ with .Params.gallery }}
+      <h2>{{ i18n "gallery" }}</h2>
+      {{ partial "gallery.html" (dict "page" $.Page "items" .) }}
+    {{ end }}
+    <p class="cta"><a class="btn btn-lg" href="{{ .Params.booking_url }}" target="_blank" rel="noopener">{{ i18n "book" }}</a></p>
+  </article>
+</div>
+{{ end }}

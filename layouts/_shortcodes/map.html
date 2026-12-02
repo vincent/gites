@@ -1,0 +1,22 @@
+{{- $lat := or (.Get "lat") site.Params.mapLat -}}
+{{- $lng := or (.Get "lng") site.Params.mapLng -}}
+{{- $zoom := or (.Get "zoom") site.Params.mapZoom -}}
+{{- $label := or (.Get "label") site.Params.mapLabel -}}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<div id="map" class="map" role="region" aria-label="{{ $label }}" data-lat="{{ $lat }}" data-lng="{{ $lng }}" data-zoom="{{ $zoom }}" data-label="{{ $label }}"></div>
+<noscript><p>{{ i18n "map_noscript" }}</p></noscript>
+<p class="small map-links"><a href="https://www.openstreetmap.org/?mlat={{ $lat }}&amp;mlon={{ $lng }}#map={{ $zoom }}/{{ $lat }}/{{ $lng }}" target="_blank" rel="noopener">{{ i18n "open_osm" }}</a></p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+  var el = document.getElementById('map');
+  if (!el || !window.L) return;
+  var pos = [parseFloat(el.dataset.lat), parseFloat(el.dataset.lng)];
+  var map = L.map(el).setView(pos, parseInt(el.dataset.zoom, 10));
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  L.marker(pos).addTo(map).bindPopup(el.dataset.label).openPopup();
+})();
+</script>

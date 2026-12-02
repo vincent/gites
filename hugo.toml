@@ -1,0 +1,132 @@
+baseURL = "https://example.github.io/gites-neung/"
+title = "Gîtes en Sologne"
+defaultContentLanguage = "fr"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+timeZone = "Europe/Paris"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Trois gîtes ruraux à Neung-sur-Beuvron, en Sologne des Étangs"
+  email = "anthony.lark@laposte.net"
+  phone = "02 54 83 66 67"
+  phoneIntl = "+33254836667"
+  owners = "Monique & Tony Lark"
+  street = "26 rue des Prés"
+  postcode = "41210"
+  city = "Neung-sur-Beuvron"
+  # Map (OpenStreetMap + Leaflet, free, no API key)
+  mapLat = 47.5333
+  mapLng = 1.8033
+  mapZoom = 14
+  mapLabel = "Neung sur Beuvron, 41210, France"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[imaging.jpeg]
+  quality = 80
+
+[imaging]
+  resampleFilter = "CatmullRom"
+
+# ---------------------------------------------------------------- French
+[languages.fr]
+  locale = "fr-FR"
+  label = "Français"
+  weight = 1
+  title = "Gîtes en Sologne"
+  [languages.fr.params]
+    tagline = "Gîtes ruraux à Neung-sur-Beuvron, en Sologne des Étangs"
+  [[languages.fr.menus.main]]
+    name = "Accueil"
+    pageRef = "/"
+    weight = 1
+  [[languages.fr.menus.main]]
+    name = "Nos gîtes"
+    pageRef = "/homes"
+    weight = 2
+  [[languages.fr.menus.main]]
+    name = "Le village"
+    pageRef = "/village"
+    weight = 3
+  [[languages.fr.menus.main]]
+    name = "La Sologne"
+    pageRef = "/region"
+    weight = 4
+  [[languages.fr.menus.main]]
+    name = "FAQ"
+    pageRef = "/faq"
+    weight = 5
+  [[languages.fr.menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 6
+
+# --------------------------------------------------------------- English
+[languages.en]
+  locale = "en-GB"
+  label = "English"
+  weight = 2
+  title = "Gîtes in Sologne"
+  [languages.en.params]
+    description = "Three country gîtes in Neung-sur-Beuvron, in the Sologne des Étangs"
+    tagline = "Country gîtes in Neung-sur-Beuvron, in the Sologne lake country"
+  [[languages.en.menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 1
+  [[languages.en.menus.main]]
+    name = "Our homes"
+    pageRef = "/homes"
+    weight = 2
+  [[languages.en.menus.main]]
+    name = "The village"
+    pageRef = "/village"
+    weight = 3
+  [[languages.en.menus.main]]
+    name = "The Sologne"
+    pageRef = "/region"
+    weight = 4
+  [[languages.en.menus.main]]
+    name = "FAQ"
+    pageRef = "/faq"
+    weight = 5
+  [[languages.en.menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 6
+
+# ---------------------------------------------------------------- German
+[languages.de]
+  locale = "de-DE"
+  label = "Deutsch"
+  weight = 3
+  title = "Ferienhäuser in der Sologne"
+  [languages.de.params]
+    description = "Drei Ferienhäuser (Gîtes) in Neung-sur-Beuvron, in der Sologne des Étangs"
+    tagline = "Ferienhäuser in Neung-sur-Beuvron, mitten im Teichland der Sologne"
+  [[languages.de.menus.main]]
+    name = "Startseite"
+    pageRef = "/"
+    weight = 1
+  [[languages.de.menus.main]]
+    name = "Unsere Häuser"
+    pageRef = "/homes"
+    weight = 2
+  [[languages.de.menus.main]]
+    name = "Das Dorf"
+    pageRef = "/village"
+    weight = 3
+  [[languages.de.menus.main]]
+    name = "Die Sologne"
+    pageRef = "/region"
+    weight = 4
+  [[languages.de.menus.main]]
+    name = "FAQ"
+    pageRef = "/faq"
+    weight = 5
+  [[languages.de.menus.main]]
+    name = "Kontakt"
+    pageRef = "/contact"
+    weight = 6
